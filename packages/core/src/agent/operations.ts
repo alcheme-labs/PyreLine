@@ -149,16 +149,29 @@ export function localShellOperations(): ShellOperations {
   return {
     exec(cmd, opts) {
       return new Promise((resolvePromise) => {
+        const detached = process.platform !== "win32";
         const child = spawn(cmd, {
           cwd: opts.cwd,
           shell: true,
           signal: opts.signal,
+          detached,
         });
         let stdout = "";
         let stderr = "";
         let settled = false;
-        const timer = setTimeout(() => {
+        const killProcessTree = () => {
+          if (detached && child.pid !== undefined) {
+            try {
+              process.kill(-child.pid, "SIGKILL");
+              return;
+            } catch {
+              // The process group may already have exited; fall back to the child.
+            }
+          }
           child.kill("SIGKILL");
+        };
+        const timer = setTimeout(() => {
+          killProcessTree();
         }, opts.timeoutMs);
         child.stdout?.on("data", (chunk: Buffer) => {
           stdout += chunk.toString("utf8");

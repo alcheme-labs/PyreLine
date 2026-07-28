@@ -53,8 +53,10 @@ describe("localShellOperations", () => {
 
   it("kills on timeout", async () => {
     const sh = localShellOperations();
+    const startedAt = Date.now();
     const r = await sh.exec("sleep 5", { cwd: tmpdir(), timeoutMs: 200 });
     expect(r.exit_code).not.toBe(0);
+    expect(Date.now() - startedAt).toBeLessThan(2_000);
   });
 
   it("marks truncated output", async () => {
