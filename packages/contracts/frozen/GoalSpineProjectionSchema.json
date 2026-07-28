@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "current_focus": {
+      "type": "string"
+    },
+    "failure_modes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "goal_spine_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "projected_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "sub_goals": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "success_criteria": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "top_goal": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "goal_spine_version",
+    "task_id",
+    "top_goal",
+    "sub_goals",
+    "success_criteria",
+    "failure_modes",
+    "current_focus",
+    "projected_at"
+  ],
+  "type": "object"
+}

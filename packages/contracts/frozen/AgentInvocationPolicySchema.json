@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "allowed_delegated_scopes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "allowed_package_versions": {
+      "items": {
+        "properties": {
+          "content_hash": {
+            "type": "string"
+          },
+          "exact_version": {
+            "type": "string"
+          },
+          "package_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "package_id",
+          "exact_version",
+          "content_hash"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "current_agent_depth": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "invocation_mode_allowlist": {
+      "items": {
+        "const": "await",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "max_active_children": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "max_child_depth": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "per_child_budget_ceiling": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "total_child_budget_ceiling": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "enabled",
+    "allowed_package_versions",
+    "current_agent_depth",
+    "max_child_depth",
+    "max_active_children",
+    "per_child_budget_ceiling",
+    "total_child_budget_ceiling",
+    "allowed_delegated_scopes",
+    "invocation_mode_allowlist"
+  ],
+  "type": "object"
+}

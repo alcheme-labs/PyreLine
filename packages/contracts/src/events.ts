@@ -1,0 +1,48 @@
+import { z } from "zod";
+
+export const EVENT_TYPES = [
+  "run_created",
+  "run_started",
+  "run_suspended",
+  "run_resumed",
+  "run_completed",
+  "run_failed",
+  "run_cancelled",
+  "run_superseded",
+  "node_started",
+  "node_suspended",
+  "node_resumed",
+  "node_completed",
+  "node_failed",
+  "turn_started",
+  "turn_completed",
+  "message_delta",
+  "tool_proposed",
+  "tool_approved",
+  "tool_denied",
+  "tool_started",
+  "tool_settled",
+  "hook_decision",
+  "deviation_flagged",
+  "effect_intent",
+  "effect_settled",
+  "effect_unknown",
+  "approval_requested",
+  "approval_decided",
+  "proposal_submitted",
+  "decision_received",
+  "checkpoint_created",
+  "steer_injected",
+  "followup_queued",
+] as const;
+
+export const RunEventSchema = z.object({
+  event_id: z.string(),
+  run_id: z.string(),
+  node_id: z.string().optional(),
+  execution_id: z.string().optional(),
+  type: z.string(),
+  payload: z.record(z.string(), z.unknown()),
+  created_at: z.number().int(),
+});
+export type RunEvent = z.infer<typeof RunEventSchema>;

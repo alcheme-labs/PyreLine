@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "category": {
+      "enum": [
+        "validation",
+        "permission",
+        "budget",
+        "transient",
+        "conflict",
+        "effect"
+      ],
+      "type": "string"
+    },
+    "caused_by": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "message": {
+      "type": "string"
+    },
+    "recovery_hint": {
+      "type": "string"
+    },
+    "retryable": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "category",
+    "retryable",
+    "message"
+  ],
+  "type": "object"
+}

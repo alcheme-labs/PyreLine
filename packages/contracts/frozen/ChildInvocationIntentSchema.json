@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "child_agent_package_ref": {
+      "properties": {
+        "content_hash": {
+          "type": "string"
+        },
+        "exact_version": {
+          "type": "string"
+        },
+        "package_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "exact_version",
+        "content_hash"
+      ],
+      "type": "object"
+    },
+    "child_effect_fence_epoch": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "child_lineage_id": {
+      "type": "string"
+    },
+    "child_owner_run_id": {
+      "type": "string"
+    },
+    "fencing_token": {
+      "type": "string"
+    },
+    "invocation_id": {
+      "type": "string"
+    },
+    "invocation_settlement_token_ref": {
+      "type": "string"
+    },
+    "lineage_epoch": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "normalized_handoff_draft_ref": {
+      "type": "string"
+    },
+    "parent_execution_id": {
+      "type": "string"
+    },
+    "parent_node_id": {
+      "type": "string"
+    },
+    "parent_run_id": {
+      "type": "string"
+    },
+    "preallocated_child_run_id": {
+      "type": "string"
+    },
+    "request_hash": {
+      "type": "string"
+    },
+    "reserved_budget": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "reserved_slot": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "source_key": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "prepared",
+        "dispatchable",
+        "running",
+        "settled",
+        "cancelled"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "invocation_id",
+    "request_hash",
+    "source_key",
+    "parent_run_id",
+    "parent_node_id",
+    "parent_execution_id",
+    "preallocated_child_run_id",
+    "child_lineage_id",
+    "child_owner_run_id",
+    "child_agent_package_ref",
+    "normalized_handoff_draft_ref",
+    "reserved_budget",
+    "reserved_slot",
+    "lineage_epoch",
+    "fencing_token",
+    "child_effect_fence_epoch",
+    "invocation_settlement_token_ref",
+    "status"
+  ],
+  "type": "object"
+}

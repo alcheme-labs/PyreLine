@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "command": {
+      "type": "string"
+    },
+    "consistency": {
+      "enum": [
+        "await_decision",
+        "fire_and_observe"
+      ],
+      "type": "string"
+    },
+    "execution_id": {
+      "type": "string"
+    },
+    "expected_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "properties": {
+          "origin_ref": {
+            "type": "string"
+          },
+          "origin_type": {
+            "enum": [
+              "run_event",
+              "tool_result",
+              "user_input",
+              "artifact",
+              "ledger",
+              "memory",
+              "model_output"
+            ],
+            "type": "string"
+          },
+          "produced_at": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origin_type",
+          "origin_ref",
+          "produced_at"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "service": {
+      "enum": [
+        "ledger",
+        "memory"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "idempotency_key",
+    "service",
+    "consistency",
+    "command",
+    "payload",
+    "provenance",
+    "execution_id"
+  ],
+  "type": "object"
+}

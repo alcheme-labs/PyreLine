@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "epoch": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "fencing_token": {
+      "type": "string"
+    },
+    "lease_expires_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "lineage_id": {
+      "type": "string"
+    },
+    "owner_run_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "lineage_id",
+    "epoch",
+    "owner_run_id",
+    "lease_expires_at",
+    "fencing_token"
+  ],
+  "type": "object"
+}

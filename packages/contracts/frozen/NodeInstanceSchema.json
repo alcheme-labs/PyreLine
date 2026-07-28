@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "config": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "label": {
+      "type": "string"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "policy_overrides": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "position": {
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "type_ref": {
+      "properties": {
+        "contract_version": {
+          "type": "string"
+        },
+        "type_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type_id",
+        "contract_version"
+      ],
+      "type": "object"
+    },
+    "ui": {
+      "properties": {
+        "height": {
+          "type": "number"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "node_id",
+    "type_ref",
+    "config",
+    "policy_overrides"
+  ],
+  "type": "object"
+}

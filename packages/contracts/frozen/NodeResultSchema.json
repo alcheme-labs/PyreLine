@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "properties": {
+        "effect_receipts": {
+          "items": {
+            "properties": {
+              "compensation_ref": {
+                "type": "string"
+              },
+              "effect_id": {
+                "type": "string"
+              },
+              "outcome": {
+                "enum": [
+                  "success",
+                  "failure"
+                ],
+                "type": "string"
+              },
+              "provider_receipt": {
+                "additionalProperties": {},
+                "propertyNames": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "response_hash": {
+                "type": "string"
+              },
+              "settled_at": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "effect_id",
+              "provider_receipt",
+              "outcome",
+              "response_hash",
+              "settled_at"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "outputs": {
+          "items": {
+            "properties": {
+              "artifact_ref": {
+                "type": "string"
+              },
+              "content_hash": {
+                "type": "string"
+              },
+              "created_at": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "envelope_id": {
+                "type": "string"
+              },
+              "goal_spine_version": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "payload": {},
+              "producer": {
+                "properties": {
+                  "execution_id": {
+                    "type": "string"
+                  },
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "run_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "run_id",
+                  "node_id",
+                  "execution_id"
+                ],
+                "type": "object"
+              },
+              "provenance": {
+                "items": {
+                  "properties": {
+                    "origin_ref": {
+                      "type": "string"
+                    },
+                    "origin_type": {
+                      "enum": [
+                        "run_event",
+                        "tool_result",
+                        "user_input",
+                        "artifact",
+                        "ledger",
+                        "memory",
+                        "model_output"
+                      ],
+                      "type": "string"
+                    },
+                    "produced_at": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "origin_type",
+                    "origin_ref",
+                    "produced_at"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "schema_ref": {
+                "type": "string"
+              },
+              "schema_version": {
+                "type": "string"
+              },
+              "sensitivity": {
+                "enum": [
+                  "public",
+                  "internal",
+                  "secret"
+                ],
+                "type": "string"
+              },
+              "sequence": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "stream_closed": {
+                "type": "boolean"
+              },
+              "stream_id": {
+                "type": "string"
+              },
+              "target_binding_ref": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "envelope_id",
+              "schema_ref",
+              "schema_version",
+              "producer",
+              "target_binding_ref",
+              "sequence",
+              "content_hash",
+              "provenance",
+              "goal_spine_version",
+              "created_at",
+              "sensitivity"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "state_patch": {
+          "additionalProperties": {},
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "status": {
+          "const": "completed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "outputs",
+        "state_patch",
+        "evidence",
+        "effect_receipts"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "resume_token": {
+          "type": "string"
+        },
+        "status": {
+          "const": "suspended",
+          "type": "string"
+        },
+        "wait_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "resume_token"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "error": {
+          "properties": {
+            "category": {
+              "enum": [
+                "validation",
+                "permission",
+                "budget",
+                "transient",
+                "conflict",
+                "effect"
+              ],
+              "type": "string"
+            },
+            "caused_by": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            },
+            "evidence": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "message": {
+              "type": "string"
+            },
+            "recovery_hint": {
+              "type": "string"
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "category",
+            "retryable",
+            "message"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "const": "failed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "settled_effects": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "const": "cancelled",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "settled_effects"
+      ],
+      "type": "object"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "enum": [
+        "test_pass",
+        "diff",
+        "command_output",
+        "artifact",
+        "human_confirmation"
+      ],
+      "type": "string"
+    },
+    "goal_scope": {
+      "type": "string"
+    },
+    "mandatory_for_descendants": {
+      "default": false,
+      "type": "boolean"
+    },
+    "min_count": {
+      "default": 1,
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "requirement_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "requirement_id",
+    "description",
+    "evidence_type",
+    "required"
+  ],
+  "type": "object"
+}

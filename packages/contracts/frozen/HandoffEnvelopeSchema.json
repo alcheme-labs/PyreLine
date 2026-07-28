@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "artifact_refs": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "capability_envelope_ref": {
+      "type": "string"
+    },
+    "child_agent_package_ref": {
+      "properties": {
+        "content_hash": {
+          "type": "string"
+        },
+        "exact_version": {
+          "type": "string"
+        },
+        "package_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "exact_version",
+        "content_hash"
+      ],
+      "type": "object"
+    },
+    "child_evidence_contract_ref": {
+      "type": "string"
+    },
+    "child_run_id": {
+      "type": "string"
+    },
+    "delegated_resource_tokens": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "delegated_scope": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "execution_principal_ref": {
+      "type": "string"
+    },
+    "expected_output_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "goal_contract_ref": {
+      "type": "string"
+    },
+    "goal_spine_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "input_envelopes": {
+      "items": {
+        "properties": {
+          "artifact_ref": {
+            "type": "string"
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "created_at": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          },
+          "envelope_id": {
+            "type": "string"
+          },
+          "goal_spine_version": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          },
+          "payload": {},
+          "producer": {
+            "properties": {
+              "execution_id": {
+                "type": "string"
+              },
+              "node_id": {
+                "type": "string"
+              },
+              "run_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "run_id",
+              "node_id",
+              "execution_id"
+            ],
+            "type": "object"
+          },
+          "provenance": {
+            "items": {
+              "properties": {
+                "origin_ref": {
+                  "type": "string"
+                },
+                "origin_type": {
+                  "enum": [
+                    "run_event",
+                    "tool_result",
+                    "user_input",
+                    "artifact",
+                    "ledger",
+                    "memory",
+                    "model_output"
+                  ],
+                  "type": "string"
+                },
+                "produced_at": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "origin_type",
+                "origin_ref",
+                "produced_at"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "schema_ref": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "sensitivity": {
+            "enum": [
+              "public",
+              "internal",
+              "secret"
+            ],
+            "type": "string"
+          },
+          "sequence": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          },
+          "stream_closed": {
+            "type": "boolean"
+          },
+          "stream_id": {
+            "type": "string"
+          },
+          "target_binding_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "envelope_id",
+          "schema_ref",
+          "schema_version",
+          "producer",
+          "target_binding_ref",
+          "sequence",
+          "content_hash",
+          "provenance",
+          "goal_spine_version",
+          "created_at",
+          "sensitivity"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "invocation_id": {
+      "type": "string"
+    },
+    "memory_baseline_snapshot_ref": {
+      "type": "string"
+    },
+    "parent_memory_overlay_watermark": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "parent_node_id": {
+      "type": "string"
+    },
+    "parent_run_id": {
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "properties": {
+          "origin_ref": {
+            "type": "string"
+          },
+          "origin_type": {
+            "enum": [
+              "run_event",
+              "tool_result",
+              "user_input",
+              "artifact",
+              "ledger",
+              "memory",
+              "model_output"
+            ],
+            "type": "string"
+          },
+          "produced_at": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origin_type",
+          "origin_ref",
+          "produced_at"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "recall_policy_ref": {
+      "type": "string"
+    },
+    "resource_budget": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sandbox_profile_ref": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "parent_run_id",
+    "parent_node_id",
+    "invocation_id",
+    "child_run_id",
+    "child_agent_package_ref",
+    "goal_contract_ref",
+    "goal_spine_version",
+    "delegated_scope",
+    "input_envelopes",
+    "artifact_refs",
+    "provenance",
+    "capability_envelope_ref",
+    "execution_principal_ref",
+    "sandbox_profile_ref",
+    "delegated_resource_tokens",
+    "resource_budget",
+    "child_evidence_contract_ref",
+    "recall_policy_ref",
+    "memory_baseline_snapshot_ref",
+    "parent_memory_overlay_watermark",
+    "expected_output_schema"
+  ],
+  "type": "object"
+}

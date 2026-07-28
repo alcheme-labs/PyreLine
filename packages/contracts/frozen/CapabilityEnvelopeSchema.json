@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "allow_tools": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "deny_tools": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "fs_read": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "fs_write": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "network": {
+      "enum": [
+        "deny",
+        "ask",
+        "allow"
+      ],
+      "type": "string"
+    },
+    "secrets_access": {
+      "default": "deny",
+      "enum": [
+        "deny",
+        "ask"
+      ],
+      "type": "string"
+    },
+    "shell": {
+      "enum": [
+        "deny",
+        "ask",
+        "allow"
+      ],
+      "type": "string"
+    },
+    "version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "allow_tools",
+    "fs_read",
+    "fs_write",
+    "shell",
+    "network"
+  ],
+  "type": "object"
+}

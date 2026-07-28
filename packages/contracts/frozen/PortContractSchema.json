@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "cardinality": {
+      "enum": [
+        "single",
+        "collection",
+        "stream"
+      ],
+      "type": "string"
+    },
+    "delivery": {
+      "enum": [
+        "value",
+        "artifact_ref"
+      ],
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "schema_ref": {
+      "type": "string"
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "secret"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "schema_ref",
+    "required",
+    "cardinality",
+    "sensitivity",
+    "delivery"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "attempt": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "effect_id": {
+      "type": "string"
+    },
+    "execution_id": {
+      "type": "string"
+    },
+    "fencing_token": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "lease_expires_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "lineage_epoch": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "owner_worker_id": {
+      "type": "string"
+    },
+    "request_hash": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "executing",
+        "settled",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "tool_call_index": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "effect_id",
+    "execution_id",
+    "tool_call_index",
+    "request_hash",
+    "idempotency_key",
+    "target",
+    "lineage_epoch",
+    "fencing_token",
+    "attempt",
+    "status"
+  ],
+  "type": "object"
+}

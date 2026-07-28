@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "content_hash": {
+      "type": "string"
+    },
+    "exact_version": {
+      "type": "string"
+    },
+    "package_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "package_id",
+    "exact_version",
+    "content_hash"
+  ],
+  "type": "object"
+}

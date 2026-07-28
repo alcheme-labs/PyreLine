@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "accepted": {
+      "type": "boolean"
+    },
+    "decision_event_ref": {
+      "type": "string"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "resulting_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "accepted",
+    "decision_event_ref"
+  ],
+  "type": "object"
+}

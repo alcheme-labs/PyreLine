@@ -1,0 +1,9 @@
+node_modules/
+*.tsbuildinfo
+dist/
+*.db
+*.db-wal
+*.db-shm
+.xinhuo/
+packages/desktop/release/
+.public-release/

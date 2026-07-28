@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "capability_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "config_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "contract_version": {
+      "type": "string"
+    },
+    "effect_profile": {
+      "enum": [
+        "pure",
+        "read_only",
+        "idempotent_write",
+        "non_idempotent"
+      ],
+      "type": "string"
+    },
+    "error_codes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "input_ports": {
+      "items": {
+        "properties": {
+          "cardinality": {
+            "enum": [
+              "single",
+              "collection",
+              "stream"
+            ],
+            "type": "string"
+          },
+          "delivery": {
+            "enum": [
+              "value",
+              "artifact_ref"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "schema_ref": {
+            "type": "string"
+          },
+          "sensitivity": {
+            "enum": [
+              "public",
+              "internal",
+              "secret"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "schema_ref",
+          "required",
+          "cardinality",
+          "sensitivity",
+          "delivery"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "lifecycle": {
+      "properties": {
+        "can_cancel": {
+          "type": "boolean"
+        },
+        "can_compensate": {
+          "type": "boolean"
+        },
+        "can_resume": {
+          "type": "boolean"
+        },
+        "can_suspend": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "can_suspend",
+        "can_resume",
+        "can_cancel",
+        "can_compensate"
+      ],
+      "type": "object"
+    },
+    "output_ports": {
+      "items": {
+        "properties": {
+          "cardinality": {
+            "enum": [
+              "single",
+              "collection",
+              "stream"
+            ],
+            "type": "string"
+          },
+          "delivery": {
+            "enum": [
+              "value",
+              "artifact_ref"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "schema_ref": {
+            "type": "string"
+          },
+          "sensitivity": {
+            "enum": [
+              "public",
+              "internal",
+              "secret"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "schema_ref",
+          "required",
+          "cardinality",
+          "sensitivity",
+          "delivery"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "state_access": {
+      "properties": {
+        "read": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "write": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "read",
+        "write"
+      ],
+      "type": "object"
+    },
+    "type_id": {
+      "type": "string"
+    },
+    "ui_manifest": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "type_id",
+    "contract_version",
+    "config_schema",
+    "input_ports",
+    "output_ports",
+    "state_access",
+    "capability_requirements",
+    "effect_profile",
+    "lifecycle",
+    "error_codes",
+    "ui_manifest"
+  ],
+  "type": "object"
+}

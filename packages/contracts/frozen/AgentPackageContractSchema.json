@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "agent_invocation_defaults": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "budget_defaults": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "capability_ceiling": {
+      "properties": {
+        "allow_tools": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deny_tools": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fs_read": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fs_write": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "network": {
+          "enum": [
+            "deny",
+            "ask",
+            "allow"
+          ],
+          "type": "string"
+        },
+        "secrets_access": {
+          "default": "deny",
+          "enum": [
+            "deny",
+            "ask"
+          ],
+          "type": "string"
+        },
+        "shell": {
+          "enum": [
+            "deny",
+            "ask",
+            "allow"
+          ],
+          "type": "string"
+        },
+        "version": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "allow_tools",
+        "fs_read",
+        "fs_write",
+        "shell",
+        "network"
+      ],
+      "type": "object"
+    },
+    "evidence_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "input_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "invocation_manifest": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "loopspec_version": {
+      "type": "string"
+    },
+    "model_capability_policy": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "node_type_allowlist": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "output_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "package_content_hash": {
+      "type": "string"
+    },
+    "package_id": {
+      "type": "string"
+    },
+    "package_version": {
+      "type": "string"
+    },
+    "recall_policy_defaults": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "system_prompt_snapshot_ref": {
+      "type": "string"
+    },
+    "tool_catalog_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "package_id",
+    "package_version",
+    "invocation_manifest",
+    "loopspec_version",
+    "system_prompt_snapshot_ref",
+    "node_type_allowlist",
+    "tool_catalog_version",
+    "capability_ceiling",
+    "agent_invocation_defaults",
+    "model_capability_policy",
+    "recall_policy_defaults",
+    "budget_defaults",
+    "input_schema",
+    "output_schema",
+    "evidence_schema",
+    "package_content_hash"
+  ],
+  "type": "object"
+}

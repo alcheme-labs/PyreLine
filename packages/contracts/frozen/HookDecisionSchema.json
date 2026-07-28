@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "decision": {
+      "enum": [
+        "allow",
+        "warn",
+        "ask",
+        "block",
+        "steer"
+      ],
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "steer_message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "evidence"
+  ],
+  "type": "object"
+}

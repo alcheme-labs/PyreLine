@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "compensation_ref": {
+      "type": "string"
+    },
+    "effect_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "failure"
+      ],
+      "type": "string"
+    },
+    "provider_receipt": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "response_hash": {
+      "type": "string"
+    },
+    "settled_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "effect_id",
+    "provider_receipt",
+    "outcome",
+    "response_hash",
+    "settled_at"
+  ],
+  "type": "object"
+}

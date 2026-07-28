@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "origin_ref": {
+      "type": "string"
+    },
+    "origin_type": {
+      "enum": [
+        "run_event",
+        "tool_result",
+        "user_input",
+        "artifact",
+        "ledger",
+        "memory",
+        "model_output"
+      ],
+      "type": "string"
+    },
+    "produced_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "origin_type",
+    "origin_ref",
+    "produced_at"
+  ],
+  "type": "object"
+}

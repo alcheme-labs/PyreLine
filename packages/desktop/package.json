@@ -1,0 +1,50 @@
+{
+  "name": "@xinhuo/desktop",
+  "version": "0.1.0",
+  "description": "Local-first desktop coding agent workbench",
+  "author": "杭州星原驱动科技有限公司",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "dev": "electron .",
+    "icon": "node scripts/generate-icon.mjs",
+    "dist": "pnpm icon && electron-builder --mac dmg zip --publish never"
+  },
+  "dependencies": {
+    "@xinhuo/server": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.34.3"
+  },
+  "build": {
+    "appId": "ai.xinhuo.desktop",
+    "productName": "PYRELINE",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../ui/dist",
+        "to": "ui"
+      }
+    ],
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.developer-tools",
+      "target": ["dmg", "zip"]
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "default_budget": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "evidence_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "exact_package_version": {
+      "type": "string"
+    },
+    "input_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "package_content_hash": {
+      "type": "string"
+    },
+    "package_id": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "required_capabilities": {
+      "properties": {
+        "allow_tools": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deny_tools": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fs_read": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fs_write": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "network": {
+          "enum": [
+            "deny",
+            "ask",
+            "allow"
+          ],
+          "type": "string"
+        },
+        "secrets_access": {
+          "default": "deny",
+          "enum": [
+            "deny",
+            "ask"
+          ],
+          "type": "string"
+        },
+        "shell": {
+          "enum": [
+            "deny",
+            "ask",
+            "allow"
+          ],
+          "type": "string"
+        },
+        "version": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "allow_tools",
+        "fs_read",
+        "fs_write",
+        "shell",
+        "network"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "package_id",
+    "exact_package_version",
+    "display_name",
+    "purpose",
+    "input_schema",
+    "output_schema",
+    "evidence_schema",
+    "required_capabilities",
+    "default_budget",
+    "package_content_hash"
+  ],
+  "type": "object"
+}

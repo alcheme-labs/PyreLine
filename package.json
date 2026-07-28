@@ -1,0 +1,33 @@
+{
+  "name": "xinhuo",
+  "private": true,
+  "author": "杭州星原驱动科技有限公司",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.5.2",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "build:workspace-deps": "pnpm --filter @xinhuo/server... run build",
+    "desktop:dev": "pnpm --filter @xinhuo/contracts build && pnpm --filter @xinhuo/core build && pnpm --filter @xinhuo/server build && pnpm --filter @xinhuo/ui build && pnpm --filter @xinhuo/desktop build && pnpm --filter @xinhuo/desktop dev",
+    "desktop:dist": "pnpm build && pnpm --filter @xinhuo/desktop dist",
+    "licenses:generate": "node scripts/generate-third-party-notices.mjs",
+    "pretest": "pnpm build:workspace-deps",
+    "pretypecheck": "pnpm build:workspace-deps",
+    "public:archive": "node scripts/create-public-archive.mjs",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "electron",
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

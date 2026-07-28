@@ -1,0 +1,35 @@
+{
+  "name": "@xinhuo/server",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "xinhuo": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "XINHUO_EMBED=off vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.11",
+    "@xinhuo/contracts": "workspace:^",
+    "@xinhuo/core": "workspace:*",
+    "hono": "^4.12.31",
+    "ws": "^8.21.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "vitest": "^4.1.10"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "created_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "execution_id": {
+      "type": "string"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "run_id",
+    "type",
+    "payload",
+    "created_at"
+  ],
+  "type": "object"
+}

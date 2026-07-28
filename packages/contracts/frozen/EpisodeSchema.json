@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "created_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "detail_ref": {
+      "type": "string"
+    },
+    "episode_id": {
+      "type": "string"
+    },
+    "goal_relevance": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "goal_spine_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "kind": {
+      "enum": [
+        "success",
+        "failure",
+        "surprise",
+        "blocker",
+        "decision",
+        "observation"
+      ],
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "properties": {
+          "origin_ref": {
+            "type": "string"
+          },
+          "origin_type": {
+            "enum": [
+              "run_event",
+              "tool_result",
+              "user_input",
+              "artifact",
+              "ledger",
+              "memory",
+              "model_output"
+            ],
+            "type": "string"
+          },
+          "produced_at": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origin_type",
+          "origin_ref",
+          "produced_at"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "salience": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "scope": {
+      "enum": [
+        "user",
+        "project",
+        "task"
+      ],
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "episode_id",
+    "scope",
+    "kind",
+    "summary",
+    "salience",
+    "goal_relevance",
+    "goal_spine_version",
+    "provenance",
+    "created_at"
+  ],
+  "type": "object"
+}

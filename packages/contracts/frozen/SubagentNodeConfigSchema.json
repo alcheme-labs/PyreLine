@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "artifact_input_ports": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "budget_request": {
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "max_no_progress_turns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "max_wall_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "child_agent_package_ref": {
+      "properties": {
+        "content_hash": {
+          "type": "string"
+        },
+        "exact_version": {
+          "type": "string"
+        },
+        "package_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "exact_version",
+        "content_hash"
+      ],
+      "type": "object"
+    },
+    "delegated_scope_request": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "goal_input_port": {
+      "type": "string"
+    },
+    "mode": {
+      "const": "await",
+      "type": "string"
+    },
+    "payload_input_ports": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "child_agent_package_ref",
+    "goal_input_port",
+    "payload_input_ports",
+    "artifact_input_ports",
+    "delegated_scope_request",
+    "budget_request",
+    "mode"
+  ],
+  "type": "object"
+}

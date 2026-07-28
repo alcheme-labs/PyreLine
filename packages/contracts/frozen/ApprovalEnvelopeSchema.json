@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "approval_id": {
+      "type": "string"
+    },
+    "capability_envelope_hash": {
+      "type": "string"
+    },
+    "decided_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "decided_by": {
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "type": "string"
+    },
+    "exact_parameters_hash": {
+      "type": "string"
+    },
+    "execution_id": {
+      "type": "string"
+    },
+    "execution_plan_hash": {
+      "type": "string"
+    },
+    "expires_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "fencing_token": {
+      "type": "string"
+    },
+    "lineage_epoch": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "proposal_hash": {
+      "type": "string"
+    },
+    "run_contract_version": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "single_use": {
+      "type": "boolean"
+    },
+    "state_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "approval_id",
+    "proposal_hash",
+    "run_id",
+    "node_id",
+    "execution_id",
+    "execution_plan_hash",
+    "run_contract_version",
+    "lineage_epoch",
+    "fencing_token",
+    "state_version",
+    "capability_envelope_hash",
+    "exact_parameters_hash",
+    "expires_at",
+    "single_use",
+    "decision"
+  ],
+  "type": "object"
+}

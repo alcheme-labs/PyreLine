@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "bindings": {
+      "items": {
+        "properties": {
+          "mapping": {
+            "additionalProperties": {},
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "merge_policy": {
+            "enum": [
+              "single",
+              "collect",
+              "reject_conflict"
+            ],
+            "type": "string"
+          },
+          "ordering": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          },
+          "source": {
+            "properties": {
+              "node_id": {
+                "type": "string"
+              },
+              "output_port": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "output_port"
+            ],
+            "type": "object"
+          },
+          "target": {
+            "properties": {
+              "input_port": {
+                "type": "string"
+              },
+              "node_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "input_port"
+            ],
+            "type": "object"
+          },
+          "target_state_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "mapping",
+          "merge_policy"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "edge_id": {
+      "type": "string"
+    },
+    "transition": {
+      "properties": {
+        "condition": {
+          "additionalProperties": {},
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "success",
+            "conditional",
+            "error",
+            "cancel"
+          ],
+          "type": "string"
+        },
+        "priority": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "source_node": {
+          "type": "string"
+        },
+        "source_terminal_status": {
+          "type": "string"
+        },
+        "target_node": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_node",
+        "source_terminal_status",
+        "target_node",
+        "kind",
+        "priority"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "edge_id",
+    "transition",
+    "bindings"
+  ],
+  "type": "object"
+}

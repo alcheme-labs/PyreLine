@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "child_lineage_owner_run_id": {
+      "type": "string"
+    },
+    "child_run_id": {
+      "type": "string"
+    },
+    "invocation_id": {
+      "type": "string"
+    },
+    "parent_delivery_status": {
+      "enum": [
+        "pending",
+        "delivered",
+        "late_archived"
+      ],
+      "type": "string"
+    },
+    "result_envelope_ref": {
+      "type": "string"
+    },
+    "result_hash": {
+      "type": "string"
+    },
+    "terminal_status": {
+      "enum": [
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "type": "string"
+    },
+    "usage_settlement": {
+      "additionalProperties": {},
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "invocation_id",
+    "child_run_id",
+    "child_lineage_owner_run_id",
+    "terminal_status",
+    "result_envelope_ref",
+    "usage_settlement",
+    "parent_delivery_status",
+    "result_hash"
+  ],
+  "type": "object"
+}

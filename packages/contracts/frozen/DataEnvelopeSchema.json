@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "artifact_ref": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "created_at": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "envelope_id": {
+      "type": "string"
+    },
+    "goal_spine_version": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "payload": {},
+    "producer": {
+      "properties": {
+        "execution_id": {
+          "type": "string"
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "node_id",
+        "execution_id"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "items": {
+        "properties": {
+          "origin_ref": {
+            "type": "string"
+          },
+          "origin_type": {
+            "enum": [
+              "run_event",
+              "tool_result",
+              "user_input",
+              "artifact",
+              "ledger",
+              "memory",
+              "model_output"
+            ],
+            "type": "string"
+          },
+          "produced_at": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origin_type",
+          "origin_ref",
+          "produced_at"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_ref": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "secret"
+      ],
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "stream_closed": {
+      "type": "boolean"
+    },
+    "stream_id": {
+      "type": "string"
+    },
+    "target_binding_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "envelope_id",
+    "schema_ref",
+    "schema_version",
+    "producer",
+    "target_binding_ref",
+    "sequence",
+    "content_hash",
+    "provenance",
+    "goal_spine_version",
+    "created_at",
+    "sensitivity"
+  ],
+  "type": "object"
+}
