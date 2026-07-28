@@ -27,6 +27,27 @@ describe("public source snapshot", () => {
         "export-ignore: unspecified",
       ),
     ).toBe(true);
+    expect(
+      exportAttribute("README.zh-CN.md").endsWith(
+        "export-ignore: unspecified",
+      ),
+    ).toBe(true);
+  });
+
+  it("uses English by default and links both README languages", () => {
+    const english = readFileSync(
+      new URL("../../../../README.md", import.meta.url),
+      "utf8",
+    );
+    const chinese = readFileSync(
+      new URL("../../../../README.zh-CN.md", import.meta.url),
+      "utf8",
+    );
+
+    expect(english).toContain("[English](README.md) | [简体中文](README.zh-CN.md)");
+    expect(english).toContain("## Run the desktop demo");
+    expect(chinese).toContain("[English](README.md) | [简体中文](README.zh-CN.md)");
+    expect(chinese).toContain("## 运行桌面 Demo");
   });
 
   it("provides a history-free archive command", () => {
